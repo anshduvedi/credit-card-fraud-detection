@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0">
+    <!-- Credit Card Fraud Detection AIML Patterns -->
+    
+    <!-- Pattern for detecting suspicious transaction amounts -->
+    <category>
+        <pattern>TRANSACTION AMOUNT *</pattern>
+        <template>
+            <think>
+                <set name="amount">*</set>
+                <set name="fraud_score">0</set>
+                
+                <!-- Check for unusually high amounts -->
+                <condition name="amount">
+                    <li value="&gt; 10000">High amount detected. Adding 30 points to fraud score.
+                        <set name="fraud_score">30</set>
+                    </li>
+                    <li value="&gt; 5000">Moderate high amount. Adding 15 points to fraud score.
+                        <set name="fraud_score">15</set>
+                    </li>
+                    <li value="&gt; 1000">Normal amount range. Adding 5 points to fraud score.
+                        <set name="fraud_score">5</set>
+                    </li>
+                    <li>Low amount. No additional fraud points.</li>
+                </condition>
+            </think>
+            Transaction amount <get name="amount"/> analyzed. Current fraud score: <get name="fraud_score"/> points.
+        </template>
+    </category>
+    
+    <!-- Pattern for detecting suspicious transaction times -->
+    <category>
+        <pattern>TRANSACTION TIME *</pattern>
+        <template>
+            <think>
+                <set name="time">*</set>
+                <set name="hour"><get name="time"/></set>
+                
+                <!-- Check for unusual transaction times (late night/early morning) -->
+                <condition name="hour">
+                    <li value="&gt; 22">Late night transaction detected. Adding 25 points to fraud score.
+                        <set name="fraud_score">25</set>
+                    </li>
+                    <li value="&lt; 6">Early morning transaction detected. Adding 20 points to fraud score.
+                        <set name="fraud_score">20</set>
+                    </li>
+                    <li value="&gt; 6">Normal business hours. Adding 2 points to fraud score.
+                        <set name="fraud_score">2</set>
+                    </li>
+                </condition>
+            </think>
+            Transaction time <get name="time"/> analyzed. Current fraud score: <get name="fraud_score"/> points.
+        </template>
+    </category>
+    
+    <!-- Pattern for detecting suspicious merchant categories -->
+    <category>
+        <pattern>MERCHANT CATEGORY *</pattern>
+        <template>
+            <think>
+                <set name="merchant">*</set>
+                <set name="merchant_lower"><get name="merchant"/></set>
+                
+                <!-- Check for high-risk merchant categories -->
+                <condition name="merchant_lower">
+                    <li value="casino">High-risk merchant: Casino. Adding 40 points to fraud score.
+                        <set name="fraud_score">40</set>
+                    </li>
+                    <li value="gambling">High-risk merchant: Gambling. Adding 40 points to fraud score.
+                        <set name="fraud_score">40</set>
+                    </li>
+                    <li value="adult">High-risk merchant: Adult services. Adding 35 points to fraud score.
+                        <set name="fraud_score">35</set>
+                    </li>
+                    <li value="cryptocurrency">High-risk merchant: Cryptocurrency. Adding 30 points to fraud score.
+                        <set name="fraud_score">30</set>
+                    </li>
+                    <li value="wire transfer">High-risk merchant: Wire transfer. Adding 25 points to fraud score.
+                        <set name="fraud_score">25</set>
+                    </li>
+                    <li value="gas station">Normal merchant: Gas station. Adding 3 points to fraud score.
+                        <set name="fraud_score">3</set>
+                    </li>
+                    <li value="grocery">Normal merchant: Grocery. Adding 1 point to fraud score.
+                        <set name="fraud_score">1</set>
+                    </li>
+                    <li>Unknown merchant category. Adding 10 points to fraud score.
+                        <set name="fraud_score">10</set>
+                    </li>
+                </condition>
+            </think>
+            Merchant category <get name="merchant"/> analyzed. Current fraud score: <get name="fraud_score"/> points.
+        </template>
+    </category>
+    
+    <!-- Pattern for detecting suspicious locations -->
+    <category>
+        <pattern>TRANSACTION LOCATION *</pattern>
+        <template>
+            <think>
+                <set name="location">*</set>
+                <set name="location_lower"><get name="location"/></set>
+                
+                <!-- Check for high-risk locations -->
+                <condition name="location_lower">
+                    <li value="foreign country">Foreign transaction detected. Adding 20 points to fraud score.
+                        <set name="fraud_score">20</set>
+                    </li>
+                    <li value="high crime area">High crime area transaction. Adding 25 points to fraud score.
+                        <set name="fraud_score">25</set>
+                    </li>
+                    <li value="atm">ATM transaction. Adding 5 points to fraud score.
+                        <set name="fraud_score">5</set>
+                    </li>
+                    <li value="online">Online transaction. Adding 8 points to fraud score.
+                        <set name="fraud_score">8</set>
+                    </li>
+                    <li>Local transaction. Adding 2 points to fraud score.
+                        <set name="fraud_score">2</set>
+                    </li>
+                </condition>
+            </think>
+            Transaction location <get name="location"/> analyzed. Current fraud score: <get name="fraud_score"/> points.
+        </template>
+    </category>
+    
+    <!-- Pattern for detecting rapid successive transactions -->
+    <category>
+        <pattern>RAPID TRANSACTIONS *</pattern>
+        <template>
+            <think>
+                <set name="transaction_count">*</set>
+                
+                <!-- Check for rapid successive transactions -->
+                <condition name="transaction_count">
+                    <li value="&gt; 10">Very high transaction frequency. Adding 50 points to fraud score.
+                        <set name="fraud_score">50</set>
+                    </li>
+                    <li value="&gt; 5">High transaction frequency. Adding 30 points to fraud score.
+                        <set name="fraud_score">30</set>
+                    </li>
+                    <li value="&gt; 3">Moderate transaction frequency. Adding 15 points to fraud score.
+                        <set name="fraud_score">15</set>
+                    </li>
+                    <li>Normal transaction frequency. Adding 2 points to fraud score.
+                        <set name="fraud_score">2</set>
+                    </li>
+                </condition>
+            </think>
+            Transaction frequency <get name="transaction_count"/> analyzed. Current fraud score: <get name="fraud_score"/> points.
+        </template>
+    </category>
+    
+    <!-- Pattern for detecting unusual spending patterns -->
+    <category>
+        <pattern>SPENDING PATTERN *</pattern>
+        <template>
+            <think>
+                <set name="pattern">*</set>
+                <set name="pattern_lower"><get name="pattern"/></set>
+                
+                <!-- Check for unusual spending patterns -->
+                <condition name="pattern_lower">
+                    <li value="unusual">Unusual spending pattern detected. Adding 35 points to fraud score.
+                        <set name="fraud_score">35</set>
+                    </li>
+                    <li value="irregular">Irregular spending pattern. Adding 25 points to fraud score.
+                        <set name="fraud_score">25</set>
+                    </li>
+                    <li value="normal">Normal spending pattern. Adding 1 point to fraud score.
+                        <set name="fraud_score">1</set>
+                    </li>
+                </condition>
+            </think>
+            Spending pattern <get name="pattern"/> analyzed. Current fraud score: <get name="fraud_score"/> points.
+        </template>
+    </category>
+    
+    <!-- Pattern for final fraud assessment -->
+    <category>
+        <pattern>ASSESS FRAUD RISK</pattern>
+        <template>
+            <think>
+                <set name="total_score"><get name="fraud_score"/></set>
+                
+                <!-- Determine fraud risk level based on total score -->
+                <condition name="total_score">
+                    <li value="&gt; 80">HIGH FRAUD RISK: Transaction blocked. Manual review required.
+                        <set name="risk_level">HIGH</set>
+                        <set name="action">BLOCK</set>
+                    </li>
+                    <li value="&gt; 60">MEDIUM FRAUD RISK: Additional verification required.
+                        <set name="risk_level">MEDIUM</set>
+                        <set name="action">VERIFY</set>
+                    </li>
+                    <li value="&gt; 40">LOW FRAUD RISK: Transaction approved with monitoring.
+                        <set name="risk_level">LOW</set>
+                        <set name="action">APPROVE</set>
+                    </li>
+                    <li>MINIMAL FRAUD RISK: Transaction approved.
+                        <set name="risk_level">MINIMAL</set>
+                        <set name="action">APPROVE</set>
+                    </li>
+                </condition>
+            </think>
+            FRAUD ASSESSMENT COMPLETE
+            Total Fraud Score: <get name="total_score"/>
+            Risk Level: <get name="risk_level"/>
+            Recommended Action: <get name="action"/>
+            
+            <condition name="action">
+                <li value="BLOCK">Transaction has been blocked due to high fraud risk. Please contact customer service.</li>
+                <li value="VERIFY">Additional verification required. Please provide additional identification.</li>
+                <li value="APPROVE">Transaction approved. Thank you for your business.</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- Pattern for resetting fraud score -->
+    <category>
+        <pattern>RESET FRAUD SCORE</pattern>
+        <template>
+            <think>
+                <set name="fraud_score">0</set>
+                <set name="risk_level">UNKNOWN</set>
+                <set name="action">PENDING</set>
+            </think>
+            Fraud score has been reset to 0. Ready for new transaction analysis.
+        </template>
+    </category>
+    
+    <!-- Pattern for getting current fraud score -->
+    <category>
+        <pattern>GET FRAUD SCORE</pattern>
+        <template>
+            Current fraud score: <get name="fraud_score"/> points.
+            Risk level: <get name="risk_level"/>
+            Recommended action: <get name="action"/>
+        </template>
+    </category>
+    
+    <!-- Pattern for help -->
+    <category>
+        <pattern>HELP FRAUD DETECTION</pattern>
+        <template>
+            Credit Card Fraud Detection System Commands:
+            
+            1. TRANSACTION AMOUNT [amount] - Analyze transaction amount
+            2. TRANSACTION TIME [hour] - Analyze transaction time (0-23)
+            3. MERCHANT CATEGORY [category] - Analyze merchant category
+            4. TRANSACTION LOCATION [location] - Analyze transaction location
+            5. RAPID TRANSACTIONS [count] - Analyze transaction frequency
+            6. SPENDING PATTERN [pattern] - Analyze spending pattern
+            7. ASSESS FRAUD RISK - Get final fraud assessment
+            8. RESET FRAUD SCORE - Reset fraud score to 0
+            9. GET FRAUD SCORE - Get current fraud score
+            10. HELP FRAUD DETECTION - Show this help message
+            
+            Example usage:
+            TRANSACTION AMOUNT 5000
+            TRANSACTION TIME 23
+            MERCHANT CATEGORY casino
+            ASSESS FRAUD RISK
+        </template>
+    </category>
+    
+</aiml>
